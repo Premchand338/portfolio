@@ -23,7 +23,7 @@ function Timeline() {
           show: { scaleX: 1, scaleY: 1, transition: { duration: DUR.page, ease: EASE_MAIN } },
         }}
       />
-      {about.timeline.map((t, i) => (
+      {about.timeline.map(([t, line], i) => (
         <motion.li
           key={t}
           className="relative"
@@ -40,6 +40,7 @@ function Timeline() {
           />
           <span className="t-meta block mb-1">0{i + 1}</span>
           <span className="t-h3 block">{t}</span>
+          <span className="t-body block mt-2 max-w-[30ch]">{line}</span>
         </motion.li>
       ))}
     </motion.ol>
@@ -82,7 +83,7 @@ export default function About() {
 
       <Timeline />
 
-      <div className="mt-26 md:mt-42 grid12 gap-y-10">
+      <div className="mt-20 md:mt-26 grid12 gap-y-10">
         {about.skills.map(([group, list], i) => (
           <Reveal key={group} className="col-span-4 sm:col-span-2 md:col-span-3 border-t border-ink pt-3" delay={(i % 4) * 0.05}>
             <h3 className="t-meta mb-3">{group}</h3>

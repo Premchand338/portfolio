@@ -193,7 +193,49 @@ function Roshni() {
   );
 }
 
+/** Tiles on a grid, one picked out; the rock in the corner; a question line for the assistant. */
+function BlackRock() {
+  return (
+    <>
+      <path d="M0 300 L0 170 A130 130 0 0 1 130 300 Z" className="f-ink" />
+      {range(4).map((r) =>
+        range(5).map((c) => (
+          <rect
+            key={`${r}-${c}`}
+            x={150 + c * 44}
+            y={40 + r * 44}
+            width="38"
+            height="38"
+            className={r === 1 && c === 3 ? "f-red" : r === 2 && c === 1 ? "f-yellow" : "f-none s-ink"}
+          />
+        ))
+      )}
+      <line x1="40" y1="60" x2="120" y2="60" className="s-ink" />
+      <line x1="40" y1="76" x2="100" y2="76" className="s-ink" />
+      <circle cx="28" cy="68" r="6" className="f-red" />
+    </>
+  );
+}
+
+/** A joint, its arc of movement, and the point where it should stop. */
+function ReMove() {
+  return (
+    <>
+      <path d="M90 230 A130 130 0 0 1 350 230" className="f-none s-ink" />
+      <path d="M130 230 A90 90 0 0 1 310 230" className="f-none s-ink" strokeDasharray="4 8" />
+      <line x1="220" y1="230" x2="130" y2="150" className="s-ink" strokeWidth="10" strokeLinecap="square" />
+      <line x1="220" y1="230" x2="330" y2="230" className="s-ink" strokeWidth="10" strokeLinecap="square" />
+      <circle cx="220" cy="230" r="22" className="f-red" />
+      <circle cx="130" cy="150" r="12" className="f-ink" />
+      <circle cx="306" cy="116" r="9" className="f-yellow" />
+      <line x1="40" y1="270" x2="380" y2="270" className="s-ink" />
+    </>
+  );
+}
+
 const projectPosters = {
+  "black-rock-os": BlackRock,
+  "re-move": ReMove,
   "mk-plastics": MkPlastics,
   bhiwandifix: BhiwandiFix,
   "mayur-file-finder": MayurFileFinder,

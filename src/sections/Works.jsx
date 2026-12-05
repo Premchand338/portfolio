@@ -5,7 +5,7 @@ import PosterFrame from "../components/PosterFrame";
 import { Tbc } from "../components/ui";
 import { useTransitionNav } from "../context/contexts";
 import { DUR, EASE_ENTER, isDesktopPointer } from "../lib/motion";
-import { projects, works } from "../data/content";
+import { moreBuilds, projects, works } from "../data/content";
 
 const CARD_W = 320;
 const CARD_H = 240;
@@ -126,6 +126,28 @@ export default function Works() {
           </motion.li>
         ))}
       </ol>
+
+      {filter === "all" && (
+        <div className="mt-16 md:mt-26 grid12 gap-y-4">
+          <h3 className="t-meta col-span-4 md:col-span-3">{moreBuilds.title}</h3>
+          <ul className="col-span-4 md:col-span-9 border-t border-ink">
+            {moreBuilds.items.map((b) => (
+              <li key={b.title} className="grid grid-cols-1 md:grid-cols-[16rem_1fr] gap-x-6 gap-y-1 py-3 border-b border-rule">
+                <span className="t-h3">
+                  {b.link ? (
+                    <a href={b.link} target="_blank" rel="noopener" className="underline underline-offset-4 decoration-red">
+                      {b.title} ↗
+                    </a>
+                  ) : (
+                    b.title
+                  )}
+                </span>
+                <span className="t-body">{b.line}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       {follower.enabled && (
         <div

@@ -6,7 +6,7 @@
 export const site = {
   name: "Premchand",
   resume: "/Premchand-Resume.pdf",
-  seoTitle: "Premchand — frontend dev & product builder",
+  seoTitle: "Premchand — full-stack dev, builds with AI, visual storyteller",
   availability: "open to remote roles",
 };
 
@@ -33,12 +33,13 @@ export const ui = {
 };
 
 export const hero = {
-  lines: ["PREMCHAND", "BUILDS WEB", "THINGS"],
-  sub: "react dev from bhiwandi. i build apps, client tools and content that actually get used.",
+  lines: ["PREMCHAND", "BUILDS. DESIGNS.", "EXPLAINS"],
+  sub: "i build full-stack apps with ai, design the story around them, and explain tech in hinglish.",
   meta: [
-    "frontend dev / product builder",
-    "bhiwandi, in — 19.30°N 73.06°E",
-    "founder, the sauce studio",
+    "full-stack dev / builds with ai",
+    "visual storytelling / design",
+    "content, in hinglish",
+    "bhiwandi, in — founder, the sauce studio",
   ],
   primary: "see the work →",
   secondary: "resume ↓",
@@ -46,33 +47,40 @@ export const hero = {
 };
 
 export const marquee =
-  "REACT — TYPESCRIPT — TAILWIND — SUPABASE — FRAMER MOTION — GSAP — VITE — ZOD — SHADCN/UI — CLAUDE CODE — LOVABLE — VERCEL —";
+  "REACT — NEXT.JS — TYPESCRIPT — NODE — POSTGRES — CLAUDE API — EVALS — TAILWIND — GSAP — FRAMER MOTION — REMOTION — PLAYWRIGHT — VERCEL —";
 
 export const about = {
   statement: "BPO TO BUILDER",
   body: [
     "started in bpo and insurance — calls, customers, follow-ups.",
     "taught myself to code. now i ship.",
-    "i build for real businesses: factories, food stalls, local services.",
+    "i build for real businesses: factories, clinics, food stalls, local services.",
+    "full stack, with ai where it earns its place. tested, not vibes.",
     "i run the sauce studio — design, websites and software for small brands.",
     "i also explain tech and life on instagram, in hinglish.",
-    "dev. consultant. builder. all three, every day.",
+    "builder. designer. explainer. all three, every day.",
   ],
   facts: [
     ["education", "bca, mumbai university"],
     ["based in", "bhiwandi, maharashtra"],
     ["studio", "the sauce studio"],
     ["speaks", "english, hindi, marathi, hinglish"],
-    ["into", "react, product thinking, motion, explaining things simply"],
+    ["into", "full-stack apps, ai, motion, explaining things simply"],
   ],
-  timeline: ["bpo & insurance", "self-taught dev", "client builds", "the sauce studio"],
+  timeline: [
+    ["bpo & insurance", "calls, customers, follow-ups. learned to listen."],
+    ["self-taught dev", "react first. then backends, databases, tests."],
+    ["client builds", "factories, clinics, food stalls. real users."],
+    ["the sauce studio", "design, sites, software and ai for small brands."],
+  ],
   skills: [
-    ["build", "react, typescript, javascript, tailwind v4, shadcn/ui, vite"],
-    ["forms & data", "react hook form, zod, recharts, date-fns"],
-    ["motion", "framer motion, gsap"],
-    ["backend (levelling up)", "supabase, postgres, express"],
-    ["ship", "git, vercel, netlify, lovable, bolt.new"],
-    ["ai tools", "claude code, codex, elevenlabs, runway, remotion"],
+    ["frontend", "react, next.js, typescript, tailwind v4, shadcn/ui, vite"],
+    ["backend", "node, express, postgres, drizzle, row-level security, zod"],
+    ["ai", "claude api, tool calling, structured output, evals, guardrails"],
+    ["testing", "vitest, supertest, playwright"],
+    ["design & motion", "visual storytelling, posters, gsap, framer motion, 3d scenes"],
+    ["content & video", "remotion, elevenlabs, runway, hinglish explainers"],
+    ["ship", "git, github, vercel, netlify, claude code"],
     ["product", "prds, user research, ux flows, an 11-step build process"],
   ],
 };
@@ -89,6 +97,8 @@ export const works = {
     problem: "the problem",
     built: "what i built",
     result: "the result",
+    ai: "the ai part",
+    decisions: "how it's built",
     next: "next project →",
     back: "back to index",
   },
@@ -96,10 +106,71 @@ export const works = {
 
 // status: "live" | "in progress" | "prototype" | null
 // client: "—" = no outside client (own product / experiment)
+// Case-study fields (optional): ai, decisions[], shots[{src, alt}], repo.
 export const projects = [
   {
-    slug: "mk-plastics",
+    slug: "black-rock-os",
     num: "P.01",
+    title: "BLACK ROCK OS",
+    tag: "product",
+    oneLiner: "an operating system for a tiles business. with an ai that reads the books.",
+    problem:
+      "a tiles wholesaler runs showroom, dealers, stock and gst invoices on whatsapp and excel. nothing talks to anything.",
+    built:
+      "showroom with a 3d room visualizer, dealer ordering, batch-wise stock and gst invoicing. owner, accountant, sales and warehouse roles. dealers only ever see their own data.",
+    ai: "ask black rock. staff ask in english, hindi or hinglish — \"kitna paisa overdue hai?\". claude answers by calling 11 typed, read-only tools. every number comes from a lookup, shown under the answer. graded by a 19-question eval.",
+    decisions: [
+      "postgres row-level security. a dealer can't see another dealer's rows, even with a bug in the app.",
+      "money as exact decimals. invoices can't be edited once issued.",
+      "the ai runs inside a read-only transaction, under the signed-in user's role.",
+      "unit, integration (real postgres) and playwright end-to-end tests.",
+    ],
+    shots: [
+      { src: "/work/black-rock-os/visualizer.webp", alt: "3d tiles visualizer: a living room with the chosen marble on floor and wall, and a live material estimate" },
+      { src: "/work/black-rock-os/dashboard.webp", alt: "owner dashboard: orders to approve, overdue payments, low stock" },
+      { src: "/work/black-rock-os/showroom.webp", alt: "showroom catalogue of tiles with filters" },
+    ],
+    stack: ["next.js", "react", "typescript", "postgres", "drizzle", "claude api", "vitest", "playwright"],
+    client: "concept for a tiles business (fictional data)",
+    role: "solo — product, design, full stack, ai",
+    status: "prototype",
+    link: null,
+    repo: null,
+    result: "a 10-minute walkthrough for the owner. fictional data, real engineering.",
+  },
+  {
+    slug: "re-move",
+    num: "P.02",
+    title: "RE-MOVE",
+    tag: "product",
+    oneLiner: "book a physio in two minutes. ai spots the red flags first.",
+    problem:
+      "small physio clinics take bookings on calls and paper. patients can't tell which physio fits their pain.",
+    built:
+      "a four-step booking flow with real slots in india time, sign-up and my appointments. an admin panel for today's visits, call-backs, patients and services. english and hindi.",
+    ai: "describe your pain in hinglish, claude fills the form — only from the form's own options. fixed red-flag rules run first: an emergency pauses booking and points to 112. 24-case eval, rules 24/24.",
+    decisions: [
+      "every route checks who's asking. patients only see their own records.",
+      "times stored in utc, booked in india time.",
+      "booking is one database transaction. all saved, or nothing.",
+      "52 tests on a real postgres. the ai is tested with a fake model.",
+    ],
+    shots: [
+      { src: "/work/re-move/home.webp", alt: "re-move home page with the physiotherapists and a book button" },
+      { src: "/work/re-move/booking.webp", alt: "four-step booking dialog, step one: where does it hurt" },
+      { src: "/work/re-move/admin.webp", alt: "clinic admin page showing today's appointments and call-back requests" },
+    ],
+    stack: ["react", "typescript", "express", "postgres", "zod", "claude api", "vitest"],
+    client: "concept clinic (fictional data)",
+    role: "solo — full stack, ai",
+    status: "prototype",
+    link: null,
+    repo: "https://github.com/Premchand338/Re-Move---Healthcare-Appointment-Booking",
+    result: null,
+  },
+  {
+    slug: "mk-plastics",
+    num: "P.03",
     title: "MK PLASTICS",
     tag: "client",
     oneLiner: "inventory + sales system for a bead factory.",
@@ -116,15 +187,14 @@ export const projects = [
     result: null,
   },
   {
-    slug: "bhiwandifix",
-    num: "P.02",
-    title: "BHIWANDIFIX",
+    slug: "arthai",
+    num: "P.04",
+    title: "ARTHAI",
     tag: "product",
-    oneLiner: "book a local repair in one tap.",
-    problem: "need a plumber at 9pm? good luck finding one.",
-    built:
-      "four portals — customers, technicians, businesses, ops team. english, hindi, marathi, hinglish. whatsapp built in. mobile-first.",
-    stack: ["react", "supabase"],
+    oneLiner: "a finance tracker that doesn't feel like homework.",
+    problem: null,
+    built: "log money in and out. clean charts. validated forms. smooth motion. saves locally.",
+    stack: ["vite", "react", "typescript", "tailwind v4", "react hook form", "zod", "recharts", "framer motion"],
     client: "—",
     role: null,
     status: null,
@@ -132,25 +202,8 @@ export const projects = [
     result: null,
   },
   {
-    slug: "mayur-file-finder",
-    num: "P.03",
-    title: "MAYUR FILE FINDER",
-    tag: "client",
-    oneLiner: "find any physical file in under 10 seconds.",
-    problem:
-      "a construction office. hundreds of files. fifteen cupboards. zero idea where anything is.",
-    built:
-      "search that forgives typos, in english and marathi. browse by category or door. every file gets a location stamp. dark mode. csv export.",
-    stack: ["react", "typescript", "tailwind", "shadcn/ui", "supabase"],
-    client: "mayur construction",
-    role: null,
-    status: null,
-    link: null,
-    result: null,
-  },
-  {
     slug: "the-sauce-studio",
-    num: "P.04",
+    num: "P.05",
     title: "THE SAUCE STUDIO",
     tag: "product",
     oneLiner: "my studio. pick your flavour.",
@@ -166,7 +219,7 @@ export const projects = [
   },
   {
     slug: "gulab-pani-puri",
-    num: "P.05",
+    num: "P.06",
     title: "GULAB PANI PURI",
     tag: "client",
     oneLiner: "a website for a pani puri stall. yes, really.",
@@ -180,70 +233,19 @@ export const projects = [
     link: null,
     result: null,
   },
-  {
-    slug: "arthai",
-    num: "P.06",
-    title: "ARTHAI",
-    tag: "product",
-    oneLiner: "a finance tracker that doesn't feel like homework.",
-    problem: null,
-    built: "log money in and out. clean charts. validated forms. smooth motion. saves locally.",
-    stack: ["vite", "react", "typescript", "tailwind v4", "react hook form", "zod", "recharts", "framer motion"],
-    client: "—",
-    role: null,
-    status: null,
-    link: null,
-    result: null,
-  },
-  {
-    slug: "fundamentals-lab",
-    num: "P.07",
-    title: "FUNDAMENTALS LAB",
-    tag: "product",
-    oneLiner: "learn react by poking at it.",
-    problem: null,
-    built:
-      "tiny visual projects for students and beginner devs. see the concept, build it, break it, get it. english + hinglish.",
-    stack: null,
-    client: "—",
-    role: null,
-    status: null,
-    link: null,
-    result: null,
-  },
-  {
-    slug: "pm-kisan-clarity-hub",
-    num: "P.08",
-    title: "PM-KISAN CLARITY HUB",
-    tag: "experiment",
-    oneLiner: "rejected? here's why — and how to fix it.",
-    problem: "farmers get rejection messages nobody can understand.",
-    built:
-      "plain-language reasons and fix-and-resubmit steps. built solo in 6 days for build what moves india (varun mayya × openai).",
-    stack: ["react", "vite", "tailwind", "shadcn/ui", "codex"],
-    client: "—",
-    role: null,
-    status: null,
-    link: null,
-    result: null,
-  },
-  {
-    slug: "roshni-pre-book",
-    num: "P.09",
-    title: "ROSHNI PRE-BOOK",
-    tag: "experiment",
-    oneLiner: "pre-book diwali crackers. skip the queue.",
-    problem: null,
-    built:
-      "cart, website-only discount, whatsapp confirmation, pickup at a local shop. plus a dashboard for the shop. prototype.",
-    stack: null,
-    client: null,
-    role: null,
-    status: "prototype",
-    link: null,
-    result: null,
-  },
 ];
+
+/** Smaller builds: one line each, no detail page. Add a link when there is one. */
+export const moreBuilds = {
+  title: "more builds",
+  items: [
+    { title: "bhiwandifix", line: "book a local repair in one tap. four portals, four languages.", link: null },
+    { title: "mayur file finder", line: "find any physical file in an office in under 10 seconds.", link: null },
+    { title: "fundamentals lab", line: "learn react by poking at it. english + hinglish.", link: null },
+    { title: "pm-kisan clarity hub", line: "plain-language fixes for rejected farmer applications. built in 6 days.", link: null },
+    { title: "roshni pre-book", line: "pre-book diwali crackers, pick up at a local shop.", link: null },
+  ],
+};
 
 // years: array of parts; null = [CONFIRM]
 export const experience = {

@@ -45,7 +45,7 @@ export default function Hero() {
         <div className="grid12 items-end gap-y-10">
           <h1
             id="hero-title"
-            className="t-display col-[1/-1] row-start-1 relative z-10"
+            className="t-display t-display--hero col-[1/-1] row-start-1 relative z-10"
             aria-label={`${hero.lines.join(" ")}.`}
           >
             {hero.lines.map((l, i) => (

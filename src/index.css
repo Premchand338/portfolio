@@ -130,6 +130,11 @@ button {
   letter-spacing: -0.045em;
 }
 
+/* Hero: its middle line ("BUILDS. DESIGNS.") is the widest, so it must stay clear of the art on the right. */
+.t-display--hero {
+  font-size: min(clamp(3.5rem, 8.6vw, 9rem), 15.5vw);
+}
+
 .t-statement {
   font-size: clamp(2.75rem, 7vw, 7rem);
   font-weight: 800;

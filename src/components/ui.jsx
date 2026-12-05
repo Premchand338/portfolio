@@ -35,8 +35,9 @@ export function RollLink({ as = "a", className = "", children, ...rest }) {
   );
 }
 
-/** Visible placeholder for a [CONFIRM] value from the brief. */
+/** Placeholder for a [CONFIRM] value from the brief. Shown only in local dev; visitors never see it. */
 export function Tbc({ what }) {
+  if (import.meta.env.PROD) return null;
   return (
     <span className="tbc" title={what ? `to confirm: ${what}` : "to confirm"}>
       [confirm]
