@@ -9,6 +9,7 @@ import Works from "../sections/Works";
 import Experience from "../sections/Experience";
 import Content from "../sections/Content";
 import Contact from "../sections/Contact";
+import Band from "../components/Band";
 
 export default function Home() {
 
@@ -25,11 +26,19 @@ export default function Home() {
     <>
       <Hero />
       <Marquee />
-      <About />
+      <Band tone="violet">
+        <About />
+      </Band>
       <Works />
-      <Experience />
-      <Content />
-      <Contact />
+      <Band tone="yellow" origin="100% 0%">
+        <Experience />
+      </Band>
+      <Band tone="invert">
+        <Content />
+      </Band>
+      <Band tone="violet" origin="100% 0%">
+        <Contact />
+      </Band>
     </>
   );
 }

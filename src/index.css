@@ -332,6 +332,10 @@ button {
   overflow: hidden;
 }
 
+.poster-frame--shot {
+  padding: 0;
+}
+
 .poster-frame > svg {
   display: block;
   width: 100%;
@@ -430,6 +434,82 @@ button {
 
 } /* end components */
 
+/* ---------- colour bands (full-bleed section backgrounds) ----------
+   Each band re-maps the tokens so everything inside keeps its contrast. */
+.band {
+  position: relative;
+  isolation: isolate;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.band__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--paper);
+}
+
+.band__shape {
+  position: absolute;
+  right: -9vw;
+  bottom: -9vw;
+  width: 28vw;
+  height: 28vw;
+  min-width: 180px;
+  min-height: 180px;
+  border-radius: 100% 0 0 0;
+  background: var(--band-shape);
+}
+
+.band--violet {
+  --paper: #7a1ff2;
+  --ink: #f4f2ec;
+  --red: #ffd33d;
+  --on-accent: #111111;
+  --grey: #e2d6ff;
+  --rule: #f4f2ec40;
+  --band-shape: #ffd33d;
+}
+
+.band--yellow {
+  --paper: #ffd33d;
+  --ink: #111111;
+  --red: #5a12c8;
+  --on-accent: #f4f2ec;
+  --grey: #4a4a46;
+  --rule: #11111133;
+  --band-shape: #7a1ff2;
+}
+
+/* ink on the light theme, ivory on the dark theme: always the opposite of the page */
+.band--invert {
+  --paper: #111111;
+  --ink: #f4f2ec;
+  --red: #a57bff;
+  --on-accent: #111111;
+  --grey: #a3a29d;
+  --rule: #f4f2ec26;
+  --band-shape: #7a1ff2;
+}
+
+[data-theme="dark"] .band--invert {
+  --paper: #f4f2ec;
+  --ink: #111111;
+  --red: #7a1ff2;
+  --on-accent: #f4f2ec;
+  --grey: #6b6a66;
+  --rule: #11111126;
+  --band-shape: #ffd33d;
+}
+
+/* ---------- hero portrait: continuous circular motion ---------- */
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
+@keyframes orbit-bob { 50% { transform: translateY(-6px) rotate(-1.5deg); } }
+.orbit-spin { animation: orbit-spin 24s linear infinite; }
+.orbit-spin-rev { animation: orbit-spin 9s linear infinite reverse; }
+.orbit-bob { animation: orbit-bob 5s ease-in-out infinite; }
+
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -439,7 +519,10 @@ button {
     scroll-behavior: auto !important;
   }
 
-  .marquee__track {
+  .marquee__track,
+  .orbit-spin,
+  .orbit-spin-rev,
+  .orbit-bob {
     animation: none;
   }
 }

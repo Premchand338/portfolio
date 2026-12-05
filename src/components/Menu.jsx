@@ -97,7 +97,7 @@ export default function Menu() {
             </div>
           </div>
 
-          <nav aria-label="sections" className="wrap flex-1 flex flex-col justify-center py-10 overflow-y-auto">
+          <nav aria-label="sections" className="wrap flex-1 min-h-0 flex flex-col justify-center py-6 md:py-10 overflow-hidden">
             <ol className="space-y-1 md:space-y-2">
               {sections.map((s, i) => (
                 <li key={s.id} className="mask">
@@ -110,7 +110,7 @@ export default function Menu() {
                     transition={{ duration: DUR.reveal, ease: EASE_MAIN, delay: 0.25 + i * STAGGER }}
                   >
                     <span className="menu-link__num t-meta w-8">{s.num}</span>
-                    <span className="font-extrabold uppercase leading-[0.9] tracking-[-0.04em] text-[clamp(2.75rem,8vw,7.5rem)]">
+                    <span className="font-[family-name:var(--font-display)] uppercase leading-[0.95] text-[min(clamp(2.75rem,8vw,7.5rem),calc((100svh_-_220px)_/_6.4))]">
                       {s.title}
                     </span>
                   </motion.a>

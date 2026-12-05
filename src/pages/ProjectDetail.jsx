@@ -40,12 +40,15 @@ export default function ProjectDetail() {
 
   if (!p) return <NotFound />;
   const next = projects[(i + 1) % projects.length];
+  // the cover is already the banner, so the gallery shows the rest (all of them if there is no cover)
+  const gallery = (p.shots ?? []).filter((s) => s.src !== p.cover);
 
   return (
     <article>
       <div className="pt-[var(--nav-h)]">
         <PosterFrame
           id={p.slug}
+          cover={p.cover}
           data-banner
           className="w-full border-b border-ink"
           style={{ height: "clamp(280px, 56vh, 640px)" }}
@@ -74,9 +77,9 @@ export default function ProjectDetail() {
           )}
         </header>
 
-        {p.shots?.length > 0 && (
+        {gallery.length > 0 && (
           <div className="mb-16 md:mb-26 grid12 gap-y-6" aria-label="screenshots">
-            {p.shots.map((s, i) => (
+            {gallery.map((s, i) => (
               <Reveal
                 key={s.src}
                 as="figure"

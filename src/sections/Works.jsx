@@ -118,6 +118,7 @@ export default function Works() {
                     {p.stack ? p.stack.join(" · ") : <Tbc what="stack" />}
                   </span>
                 </span>
+                <PosterFrame id={p.slug} cover={p.cover} aria-hidden="true" className="col-span-4 md:hidden mt-3 aspect-[16/10] border border-ink" />
                 <span className="hidden md:block md:col-span-1 text-right t-h3" aria-hidden="true">
                   →
                 </span>
@@ -165,6 +166,7 @@ export default function Works() {
             <PosterFrame
               key={p.slug}
               id={p.slug}
+              cover={p.cover}
               className="absolute inset-0 border border-ink"
               style={{ opacity: hovered === p.slug ? 1 : 0, transition: "opacity 150ms linear" }}
             />

@@ -13,26 +13,37 @@ const range = (n) => Array.from({ length: n }, (_, i) => i);
 
 /* ---------- project posters (400 × 300) ---------- */
 
+/* Coded product mock (no screenshots to show yet): stock in kg across the three units,
+   plus threading sent out as job work. Numbers are illustrative. */
+const MONO = { fontFamily: "var(--font-mono)" };
+const DISPLAY = { fontFamily: "var(--font-display)" };
+
 function MkPlastics() {
-  const rows = [70, 150, 230];
+  const units = [
+    ["moulding", 1240, "f-ink"],
+    ["pearl", 860, "f-red"],
+    ["metalizing", 420, "f-ink"],
+  ];
+  const max = 1400;
   return (
     <>
-      {rows.map((y, i) => (
-        <g key={y}>
-          {[24, 46, 68, 90].map((x) => (
-            <circle key={x} cx={x} cy={y} r="7" className="f-ink" />
-          ))}
-          <rect x="116" y={y - 28} width="92" height="56" className="f-none s-ink" />
-          <circle cx="162" cy={y} r="13" className={i === 1 ? "f-red" : "f-ink"} />
-          {[230, 250, 270].map((x) => (
-            <circle key={x} cx={x} cy={y} r="5" className="f-ink" />
-          ))}
-          <line x1="282" y1={y} x2="304" y2={y} className="s-ink" />
-        </g>
-      ))}
-      <rect x="312" y="40" width="64" height="62" className="f-ink" />
-      <rect x="312" y="102" width="64" height="86" className="f-red" />
-      <rect x="312" y="188" width="64" height="72" className="f-yellow" />
+      <rect x="20" y="20" width="360" height="260" rx="10" className="f-paper s-ink" />
+      <text x="40" y="52" className="f-ink" style={MONO} fontSize="10" letterSpacing="1.5">STOCK BY UNIT · KG</text>
+      <text x="360" y="52" textAnchor="end" className="f-red" style={MONO} fontSize="10">today</text>
+      {units.map(([name, kg, fill], i) => {
+        const y = 80 + i * 52;
+        const w = (kg / max) * 220;
+        return (
+          <g key={name}>
+            <text x="40" y={y + 14} className="f-ink" style={MONO} fontSize="11">{name}</text>
+            <rect x="130" y={y} width="220" height="20" className="f-none s-ink" />
+            <rect x="130" y={y} width={w} height="20" className={fill} />
+            <text x={130 + w - 6} y={y + 14} textAnchor="end" className="f-paper" style={MONO} fontSize="11">{kg}</text>
+          </g>
+        );
+      })}
+      <rect x="40" y="236" width="214" height="28" className="f-yellow" />
+      <text x="52" y="255" fill="#111111" style={DISPLAY} fontSize="15">JOB WORK OUT · THREADING 120 KG</text>
     </>
   );
 }
@@ -106,16 +117,34 @@ function SauceStudio() {
   );
 }
 
+/* Coded product mock: the stall's phone menu — three languages, whatsapp order, review button. */
 function GulabPaniPuri() {
+  const items = [["pani puri", "30"], ["dahi puri", "50"], ["sev puri", "40"]];
+  const langs = ["EN", "\u0939\u093F\u0902", "\u092E\u0930\u093E"];
   return (
     <>
-      {range(11).map((r) =>
-        range(15).map((c) => (
-          <circle key={`${r}-${c}`} cx={60 + c * 20} cy={50 + r * 20} r="2" className="f-ink" opacity="0.35" />
-        ))
-      )}
-      <circle cx="200" cy="150" r="108" className="f-ink" />
-      <circle cx="200" cy="122" r="44" className="f-blue" />
+      <circle cx="320" cy="70" r="46" className="f-yellow" />
+      <path d={half(80, 300, 70)} className="f-red" />
+      <rect x="130" y="14" width="140" height="272" rx="18" className="f-paper s-ink" />
+      <rect x="182" y="22" width="36" height="6" rx="3" className="f-ink" />
+      <text x="144" y="56" className="f-ink" style={DISPLAY} fontSize="17">GULAB PANI PURI</text>
+      {langs.map((l, i) => (
+        <g key={l}>
+          <rect x={144 + i * 40} y="66" width="34" height="18" rx="9" className={i === 0 ? "f-ink" : "f-none s-ink"} />
+          <text x={161 + i * 40} y="79" textAnchor="middle" className={i === 0 ? "f-paper" : "f-ink"} style={MONO} fontSize="9">{l}</text>
+        </g>
+      ))}
+      {items.map(([n, p], i) => (
+        <g key={n}>
+          <text x="144" y={114 + i * 30} className="f-ink" style={MONO} fontSize="11">{n}</text>
+          <text x="256" y={114 + i * 30} textAnchor="end" className="f-ink" style={MONO} fontSize="11">{"\u20B9"}{p}</text>
+          <line x1="144" y1={122 + i * 30} x2="256" y2={122 + i * 30} className="s-ink" opacity="0.25" />
+        </g>
+      ))}
+      <rect x="144" y="210" width="112" height="28" rx="14" className="f-yellow" />
+      <text x="200" y="228" textAnchor="middle" fill="#111111" style={MONO} fontSize="10">order on whatsapp</text>
+      <rect x="144" y="246" width="112" height="24" rx="12" className="f-none s-ink" />
+      <text x="200" y="262" textAnchor="middle" className="f-ink" style={MONO} fontSize="7.5">{"\u2605"} review us on google</text>
     </>
   );
 }

@@ -118,6 +118,7 @@ export const projects = [
     tag: "product",
     oneLiner: "an operating system for a tiles business. with an ai that reads the books.",
     chips: ["RLS = TRUST", "EVALS = PROOF"],
+    cover: "/work/black-rock-os/visualizer.webp",
     problem:
       "a tiles wholesaler runs showroom, dealers, stock and gst invoices on whatsapp and excel. nothing talks to anything.",
     built:
@@ -149,6 +150,7 @@ export const projects = [
     tag: "product",
     oneLiner: "book a physio in two minutes. ai spots the red flags first.",
     chips: ["RED FLAG = STOP", "TESTS = TRUST"],
+    cover: "/work/re-move/home.webp",
     problem:
       "small physio clinics take bookings on calls and paper. patients can't tell which physio fits their pain.",
     built:
@@ -199,6 +201,11 @@ export const projects = [
     oneLiner: "a finance tracker that doesn't feel like homework.",
     problem: null,
     built: "log money in and out. clean charts. validated forms. smooth motion. saves locally.",
+    cover: "/work/arthai/budgets.webp",
+    shots: [
+      { src: "/work/arthai/budgets.webp", alt: "budgets and goals: monthly limits per category and a savings goal (demo data)" },
+      { src: "/work/arthai/charts.webp", alt: "income vs expenses and spending by category for the month (demo data)" },
+    ],
     stack: ["vite", "react", "typescript", "tailwind v4", "react hook form", "zod", "recharts", "framer motion"],
     client: "—",
     role: null,
@@ -215,6 +222,11 @@ export const projects = [
     problem: "small brands need design, sites and software. agencies are slow and pricey.",
     built:
       "a whatsapp-first studio site. three levels — cheesy (visuals), sweet (websites), spicy (custom software + ai). english / hinglish toggle.",
+    cover: "/work/the-sauce-studio/site.webp",
+    shots: [
+      { src: "/work/the-sauce-studio/site.webp", alt: "the sauce studio home page: choose your sauce" },
+      { src: "/work/the-sauce-studio/banner.webp", alt: "studio banner: digital products and creative solutions for brands at every scale" },
+    ],
     stack: null,
     client: "—",
     role: null,
