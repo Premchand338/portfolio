@@ -305,10 +305,10 @@ export const footer = {
 // no phone number; ReMove without the SMS/email reminders line (not built) and with the AI triage;
 // Black Rock OS added; portfolio stack corrected. Update the PDF to match.
 export const cv = {
-  // The PDF and its rendered pages go live once the PDF matches the fixes above
-  // (no phone number, no SMS/email reminders line). Until then the page shows the web CV only.
-  pdf: null,
-  pages: [], // e.g. ["/cv/page-1.webp", "/cv/page-2.webp"]
+  // The printed PDF, published as is at the user's request (5 Dec 2026). Its pages are
+  // rendered to images so the full view works on every phone; re-render them when the PDF changes.
+  pdf: "/Premchand-Shahu-Resume.pdf",
+  pages: ["/cv/page-1.webp", "/cv/page-2.webp"],
   first: "Premchand",
   last: "Shahu",
   headline: "ai product builder / content creator / digital marketing",
