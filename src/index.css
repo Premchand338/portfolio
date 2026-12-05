@@ -3,15 +3,20 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* ---------- tokens (DESIGN_DIRECTION §2) ---------- */
+/* ---------- tokens: the Vasundhara palette ----------
+   ivory + ink base. --red is the accent role (vasundhara violet; the name is kept so
+   existing classes still work). Yellow = the one thing to notice per screen. Blue is rare. */
 :root {
-  --paper: #f2f0eb;
+  --paper: #f4f2ec;
   --ink: #111111;
-  --red: #e1251b;
-  --yellow: #f5c400;
-  --blue: #1e3fd8;
-  --grey: #8a8a85;
+  --red: #7a1ff2;
+  --on-accent: #f4f2ec;
+  --yellow: #ffd33d;
+  --blue: #2430f5;
+  --grey: #6b6a66;
   --rule: #11111126;
+  --wipe: var(--yellow); /* hero split panel */
+  --wipe-ink: #5a12c8; /* headline on the panel */
 
   --nav-h: 56px;
   --ease-main: cubic-bezier(0.76, 0, 0.24, 1);
@@ -21,9 +26,14 @@
 
 [data-theme="dark"] {
   --paper: #111111;
-  --ink: #f2f0eb;
-  --grey: #8a8a85;
-  --rule: #f2f0eb26;
+  --ink: #f4f2ec;
+  --red: #a57bff; /* lighter violet: readable on ink */
+  --on-accent: #111111;
+  --blue: #7c84ff;
+  --grey: #a3a29d;
+  --rule: #f4f2ec26;
+  --wipe: #7a1ff2; /* dark: violet | ink, yellow letters (the episode's ALARM frame) */
+  --wipe-ink: var(--yellow);
   color-scheme: dark;
 }
 
@@ -37,6 +47,10 @@
   --color-rule: var(--rule);
   --font-sans: "Inter Tight", ui-sans-serif, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-display: "Anton", "Inter Tight", Impact, sans-serif;
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-hand: "Kalam", "Mukta", cursive;
+  --font-deva: "Mukta", "Nirmala UI", sans-serif;
 }
 
 @layer base {
@@ -59,8 +73,8 @@ body {
 }
 
 ::selection {
-  background: var(--red);
-  color: var(--paper);
+  background: var(--yellow);
+  color: #111111;
 }
 
 :focus-visible {
@@ -124,41 +138,89 @@ button {
 
 /* ---------- type ---------- */
 .t-display {
-  font-size: min(clamp(3.5rem, 11vw, 11rem), 15.5vw);
-  font-weight: 800;
+  font-size: min(clamp(4rem, 12vw, 12rem), 19vw);
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
   line-height: 0.88;
-  letter-spacing: -0.045em;
+  letter-spacing: 0;
 }
 
 /* Hero: its middle line ("BUILDS. DESIGNS.") is the widest, so it must stay clear of the art on the right. */
 .t-display--hero {
-  font-size: min(clamp(3.5rem, 8.6vw, 9rem), 15.5vw);
+  font-size: min(clamp(4rem, 10.5vw, 11rem), 19vw);
+}
+
+/* the episode's other voices */
+.t-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+
+.t-hand {
+  font-family: var(--font-hand);
+  font-weight: 700;
+}
+
+.t-deva {
+  font-family: var(--font-deva);
+  font-weight: 800;
+}
+
+/* "X = Y" thesis chip */
+.chip {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  line-height: 1;
+  padding: 0.3em 0.45em 0.25em;
+  background: var(--red);
+  color: var(--on-accent);
+}
+
+.chip--yellow {
+  background: var(--yellow);
+  color: #111111;
+}
+
+.chip--ink {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .t-statement {
   font-size: clamp(2.75rem, 7vw, 7rem);
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
   line-height: 0.9;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
 }
 
 .t-title {
   font-size: clamp(2.5rem, 8vw, 8rem);
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
   line-height: 0.9;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
 }
 
 .t-h2 {
   font-size: clamp(2.25rem, 5vw, 4.5rem);
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
   line-height: 0.95;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
 }
 
 .t-h3 {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.01em;
 }
@@ -230,13 +292,16 @@ button {
 }
 
 .btn--primary {
-  background: var(--red);
-  border-color: var(--red);
-  color: var(--paper);
+  background: var(--yellow);
+  border-color: #111111; /* stays visible on the yellow side of the hero split */
+  color: #111111;
+  box-shadow: 0 0 0 0 rgb(255 211 61 / 0);
+  transition: background-color 300ms var(--ease-main), color 300ms var(--ease-main), box-shadow 300ms var(--ease-main);
 }
 
-[data-theme="dark"] .btn--primary {
-  color: #f2f0eb;
+.btn--primary:hover,
+.btn--primary:focus-visible {
+  box-shadow: 0 0 28px 2px rgb(255 211 61 / 0.55);
 }
 
 .btn--ghost:hover {
@@ -331,7 +396,7 @@ button {
 
   .work-row:hover .work-row__inner,
   .work-row:focus-visible .work-row__inner {
-    color: #f2f0eb;
+    color: var(--on-accent);
   }
 }
 

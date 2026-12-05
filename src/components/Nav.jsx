@@ -51,10 +51,13 @@ export default function Nav() {
   const isHome = pathname === "/";
   const active = useActiveSection(isHome);
 
-  let label = `${active.num} — ${active.title}`;
+  // episode breadcrumb, as in the show: "वसुंधरा · ep · the art of design"
+  let label = `ep ${active.num} · ${active.title.toLowerCase()}`;
   if (pathname.startsWith("/work/")) {
     const p = projects.find((x) => `/work/${x.slug}` === pathname);
-    label = p ? `${p.num} — ${p.title}` : "404";
+    label = p ? `case ${p.num.replace("P.", "")} · ${p.title.toLowerCase()}` : "404";
+  } else if (pathname === "/cv") {
+    label = "ep cv · resume";
   } else if (!isHome) {
     label = "404";
   }
@@ -75,7 +78,7 @@ export default function Nav() {
           </span>
         </a>
 
-        <div className="hidden md:block t-meta overflow-hidden h-[1.4em]" aria-live="polite">
+        <div className="hidden md:block t-meta text-red overflow-hidden h-[1.4em]" aria-live="polite">
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.span
               key={label}
@@ -101,8 +104,14 @@ export default function Nav() {
           >
             menu
           </RollLink>
-          <RollLink href={site.resume} target="_blank" rel="noopener" download>
-            resume ↓
+          <RollLink
+            href={site.cvPage}
+            onClick={(e) => {
+              e.preventDefault();
+              if (pathname !== site.cvPage) wipeTo(site.cvPage);
+            }}
+          >
+            cv →
           </RollLink>
           <ThemeToggle />
         </nav>

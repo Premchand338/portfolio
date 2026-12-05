@@ -50,7 +50,7 @@ function Timeline() {
 export default function About() {
   return (
     <section id="about" className="section wrap" aria-labelledby="about-title">
-      <SectionHead num="02" title={<span id="about-title">ABOUT</span>} />
+      <SectionHead num="02" title={<span id="about-title">ABOUT</span>} chip="KAM = ZYADA" />
 
       <div className="grid12 gap-y-16">
         <div className="col-span-4 md:col-span-7">
@@ -59,6 +59,9 @@ export default function About() {
               {about.statement}
               <span className="red-stop">.</span>
             </p>
+          </Reveal>
+          <Reveal delay={0.15} as="p" className="t-hand text-red mt-6 text-[1.25rem] md:text-[1.625rem] leading-snug max-w-[34ch]">
+            {about.hand}
           </Reveal>
           <div className="mt-10 md:mt-16 space-y-1">
             {about.body.map((l, i) => (

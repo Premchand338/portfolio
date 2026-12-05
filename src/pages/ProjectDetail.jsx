@@ -60,9 +60,18 @@ export default function ProjectDetail() {
           <Reveal delay={0.05}>
             <h1 className="t-title">{p.title}</h1>
           </Reveal>
-          <Reveal as="p" delay={0.1} className="t-body mt-6 text-[1.25rem] md:text-[1.5rem] leading-snug">
+          <Reveal as="p" delay={0.1} className="t-serif mt-6 max-w-[34ch] text-[1.5rem] md:text-[2.25rem] leading-[1.15]">
             {p.oneLiner}
           </Reveal>
+          {p.chips?.length > 0 && (
+            <div className="mt-8 flex flex-wrap gap-3">
+              {p.chips.map((c, i) => (
+                <Reveal key={c} delay={0.25 + i * 0.12} y={0} className={`chip ${i % 2 ? "chip--yellow" : ""}`}>
+                  {c}
+                </Reveal>
+              ))}
+            </div>
+          )}
         </header>
 
         {p.shots?.length > 0 && (

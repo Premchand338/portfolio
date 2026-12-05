@@ -37,7 +37,7 @@ export default function Content() {
   return (
     <section id="content" className="section" aria-labelledby="content-title">
       <div className="wrap">
-        <SectionHead num="05" title={<span id="content-title">CONTENT</span>} line={content.line} />
+        <SectionHead num="05" title={<span id="content-title">CONTENT</span>} line={content.line} chip="SIMPLE = SAMAJH" />
       </div>
 
       <div ref={pinRef} className="md:h-[calc(100svh-56px)] md:flex md:items-center">

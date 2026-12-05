@@ -1,4 +1,5 @@
 import SectionHead from "../components/SectionHead";
+import Swash from "../components/Swash";
 import { Reveal, Tbc } from "../components/ui";
 import { useUI } from "../context/contexts";
 import { contact, ui } from "../data/content";
@@ -28,6 +29,7 @@ export default function Contact() {
           {contact.headline}
           <span className="red-stop">.</span>
         </p>
+        <Swash delay={0.3} className="w-[min(70vw,720px)] h-[0.5em] text-[clamp(4rem,12vw,12rem)]" />
       </Reveal>
       <Reveal as="p" className="t-body mt-10 text-[1.25rem] md:text-[1.5rem] leading-snug" delay={0.1}>
         {contact.body}

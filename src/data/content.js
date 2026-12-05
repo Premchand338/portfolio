@@ -5,7 +5,8 @@
 
 export const site = {
   name: "Premchand",
-  resume: "/Premchand-Resume.pdf",
+  resume: null, // see cv.pdf
+  cvPage: "/cv",
   seoTitle: "Premchand — full-stack dev, builds with AI, visual storyteller",
   availability: "open to remote roles",
 };
@@ -42,7 +43,7 @@ export const hero = {
     "bhiwandi, in — founder, the sauce studio",
   ],
   primary: "see the work →",
-  secondary: "resume ↓",
+  secondary: "read my cv →",
   scrollHint: "scroll. it's worth it.",
 };
 
@@ -51,6 +52,8 @@ export const marquee =
 
 export const about = {
   statement: "BPO TO BUILDER",
+  // the one handwritten line on the page (from the vasundhara episode)
+  hand: "design sirf sundar dikhna nahi hai — feeling ko shape dena hai.",
   body: [
     "started in bpo and insurance — calls, customers, follow-ups.",
     "taught myself to code. now i ship.",
@@ -114,6 +117,7 @@ export const projects = [
     title: "BLACK ROCK OS",
     tag: "product",
     oneLiner: "an operating system for a tiles business. with an ai that reads the books.",
+    chips: ["RLS = TRUST", "EVALS = PROOF"],
     problem:
       "a tiles wholesaler runs showroom, dealers, stock and gst invoices on whatsapp and excel. nothing talks to anything.",
     built:
@@ -144,6 +148,7 @@ export const projects = [
     title: "RE-MOVE",
     tag: "product",
     oneLiner: "book a physio in two minutes. ai spots the red flags first.",
+    chips: ["RED FLAG = STOP", "TESTS = TRUST"],
     problem:
       "small physio clinics take bookings on calls and paper. patients can't tell which physio fits their pain.",
     built:
@@ -253,6 +258,7 @@ export const experience = {
   rows: [
     { years: ["2026 — now"], role: "founder, the sauce studio", line: "design, sites and software for small brands." },
     { years: [null, " — now"], role: "freelance product dev", line: "client builds: mk plastics, mayur construction." },
+    { years: ["apr 2025 — jan 2026"], role: "frontend developer intern, arkatechs it solutions", line: "angular ui, rest apis, reusable components. agile team." },
     { years: [null], role: "bpo — insurance verification & support", line: "learned to listen first. still do." },
     { years: [null], role: "insurance sales", line: "explained products. handled objections. followed up." },
     { years: [null], role: "home tutor & paper checking", line: "made hard stuff simple. still my thing." },
@@ -293,4 +299,106 @@ export const contact = {
 export const footer = {
   copy: "© 2026 premchand. designed on a grid, built in bhiwandi.",
   top: "back to top ↑",
+};
+
+// Web CV at /cv. Taken from "Premchand Shahu Resume Updated" (Dec 2026), with fixes for the site:
+// no phone number; ReMove without the SMS/email reminders line (not built) and with the AI triage;
+// Black Rock OS added; portfolio stack corrected. Update the PDF to match.
+export const cv = {
+  // The PDF and its rendered pages go live once the PDF matches the fixes above
+  // (no phone number, no SMS/email reminders line). Until then the page shows the web CV only.
+  pdf: null,
+  pages: [], // e.g. ["/cv/page-1.webp", "/cv/page-2.webp"]
+  first: "Premchand",
+  last: "Shahu",
+  headline: "ai product builder / content creator / digital marketing",
+  place: "Mumbai, India",
+  email: "iamprem338@gmail.com",
+  links: [
+    { label: "linkedin", href: "https://www.linkedin.com/in/premchand-shahu/" },
+    { label: "github", href: "https://github.com/Premchand338" },
+  ],
+  summary:
+    "AI-first product builder who takes digital products from idea to launch using generative AI, prompt engineering and modern web technologies, and creates the content that brings them to an audience.",
+  sub: "Combines frontend development, UI/UX and graphic design with content creation, research and sales experience to build user-focused AI products, clear visual stories and audience-ready content.",
+  competencies: [
+    "AI Product Development", "Prompt Engineering", "Generative AI Tools", "LLM / AI API Integration",
+    "Product Management", "UI/UX Design", "Content Creation", "Content Strategy", "Social Media Marketing",
+    "Digital Marketing", "Graphic Design", "Copywriting", "Market Research & Analysis", "Sales", "Rapid Prototyping",
+  ],
+  experience: [
+    {
+      role: "Frontend Developer Intern",
+      org: "Arkatechs IT Solutions",
+      when: "Apr 2025 – Jan 2026",
+      points: [
+        "Built responsive, user-friendly web interfaces with Angular and Bootstrap, translating product requirements into clean, consistent UI.",
+        "Integrated REST APIs to retrieve and display application data across product features.",
+        "Created reusable, component-based UI elements that improved consistency and reduced development time.",
+        "Collaborated within agile development workflows covering debugging, testing and application integration.",
+      ],
+    },
+  ],
+  projects: [
+    {
+      name: "Black Rock OS",
+      kind: "Tiles Business Operating System",
+      stack: "Next.js · TypeScript · PostgreSQL · Drizzle · Claude API · Playwright",
+      links: [{ label: "case study", href: "/work/black-rock-os" }],
+      points: [
+        "Built a multi-role operations system (owner, accountant, sales, warehouse, dealers) with PostgreSQL row-level security, so each dealer only ever sees their own data.",
+        "Added Ask Black Rock: staff ask in English, Hindi or Hinglish and Claude answers through 11 typed, read-only tools, graded by a 19-question eval.",
+        "Showroom with a 3D room visualizer, batch-wise stock and GST invoicing, covered by unit, integration and Playwright end-to-end tests.",
+      ],
+    },
+    {
+      name: "ReMove",
+      kind: "Physiotherapy Booking Platform",
+      stack: "React.js · TypeScript · Tailwind CSS · Node.js · Express · PostgreSQL · Claude API",
+      links: [
+        { label: "case study", href: "/work/re-move" },
+        { label: "github", href: "https://github.com/Premchand338/Re-Move---Healthcare-Appointment-Booking" },
+      ],
+      points: [
+        "Designed and shipped an end-to-end healthcare booking product with role-based access control for patients, physiotherapists and admins.",
+        "Built slot booking in India time that prevents double-booking across multiple physiotherapists, saved in one database transaction.",
+        "Added AI symptom triage: patients describe their pain in Hinglish, Claude fills the intake form, and fixed red-flag rules pause booking for emergencies (24-case eval).",
+        "Digital intake and assessment forms, a clinic admin panel and 52 automated tests.",
+      ],
+    },
+    {
+      name: "Expense Tracker",
+      kind: "Personal Finance App",
+      stack: "React · TypeScript · Tailwind CSS · Recharts",
+      links: [],
+      points: [
+        "Built a responsive finance product with offline-first expense tracking, budgeting and interactive data dashboards.",
+        "Used AI-assisted development workflows to generate modular UI components, integrate data visualizations and optimize application logic.",
+      ],
+    },
+    {
+      name: "Portfolio Website",
+      kind: "Personal Brand",
+      stack: "React · Vite · Tailwind CSS · GSAP · Framer Motion",
+      links: [{ label: "you are here", href: "/" }],
+      points: [
+        "Designed and developed a personal brand website from scratch with AI-assisted workflows, focused on visual storytelling, clean UX and content presentation.",
+        "Developed reusable components and core functionality for a fast, mobile-responsive experience.",
+      ],
+    },
+  ],
+  skills: [
+    ["AI & Product", "Prompt Engineering, Generative AI, AI API Integration, ChatGPT, Claude, Claude Code, Codex, AI-Assisted Development, Product Management, Rapid Prototyping"],
+    ["Content & Marketing", "Content Creation, Copywriting, Social Media Content, Graphic Design, Visual Storytelling, Personal Branding, Market Research, Sales"],
+    ["Design", "UI/UX Design, Canva, Responsive Design, Wireframing"],
+    ["Development", "JavaScript (ES6+), TypeScript, Python, React.js, Angular, Node.js, Express, REST APIs, PostgreSQL, MongoDB, Tailwind CSS, Bootstrap"],
+    ["Tools", "GitHub, VS Code, Vercel, Notion, Canva"],
+  ],
+  education: {
+    degree: "Bachelor of Computer Applications (BCA)",
+    where: "Sahyog College of IT and Management, University of Mumbai · CGPA 8.6/10",
+    when: "Mar 2023",
+  },
+  strengths: "Attention to Detail · Research & Analysis · Project Management · Creative Problem Solving",
+  languages: "English · Hindi · Marathi",
 };

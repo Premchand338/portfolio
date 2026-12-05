@@ -65,7 +65,7 @@ export default function Works() {
 
   return (
     <section id="works" className="section wrap" aria-labelledby="works-title">
-      <SectionHead num="03" title={<span id="works-title">WORKS</span>} line={works.line} />
+      <SectionHead num="03" title={<span id="works-title">WORKS</span>} line={works.line} chip="TESTED = TRUSTED" />
 
       <div className="flex flex-wrap gap-2 mb-10" role="group" aria-label="filter projects">
         {works.filters.map((f) => {
@@ -108,7 +108,7 @@ export default function Works() {
               <span className="work-row__inner grid12 gap-y-2 py-5 md:py-6 items-baseline">
                 <span className="t-meta col-span-1">{p.num}</span>
                 <span className="t-meta col-span-3 md:hidden text-right">{p.tag}</span>
-                <span className="col-span-4 md:col-span-5 font-extrabold tracking-[-0.03em] leading-[0.95] text-[clamp(1.75rem,3.6vw,3.25rem)]">
+                <span className="col-span-4 md:col-span-5 font-[family-name:var(--font-display)] uppercase leading-[0.95] text-[clamp(2rem,4.2vw,3.75rem)]">
                   {p.title}
                 </span>
                 <span className="hidden md:block t-meta md:col-span-1">{p.tag}</span>

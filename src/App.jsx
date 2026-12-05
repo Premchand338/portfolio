@@ -16,6 +16,7 @@ import ScrollProgress from "./components/ScrollProgress";
 import Toast from "./components/Toast";
 import Home from "./pages/Home";
 import ProjectDetail from "./pages/ProjectDetail";
+import CV from "./pages/CV";
 import NotFound from "./pages/NotFound";
 
 /** 1–6 jump to sections, G toggles the grid. (Esc is handled by the menu.) */
@@ -56,6 +57,7 @@ function Shell() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/work/:slug" element={<ProjectDetail />} />
+          <Route path="/cv" element={<CV />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
