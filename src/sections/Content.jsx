@@ -1,15 +1,17 @@
 import { useLayoutEffect, useRef } from "react";
 import SectionHead from "../components/SectionHead";
 import { ContentPoster } from "../components/posters";
+import ClipFrame from "../components/ClipFrame";
 import { Tbc } from "../components/ui";
 import { gsap } from "../lib/motion";
-import { content } from "../data/content";
+import { useContent } from "../context/contexts";
 
 /**
  * Poster cards in a horizontal strip. Desktop: vertical scroll drives the strip sideways
  * (GSAP ScrollTrigger pin). Mobile / reduced motion: native swipe with snap.
  */
 export default function Content() {
+  const { content, heads, ui } = useContent();
   const pinRef = useRef(null);
   const trackRef = useRef(null);
 
@@ -37,7 +39,7 @@ export default function Content() {
   return (
     <section id="content" className="section" aria-labelledby="content-title">
       <div className="wrap">
-        <SectionHead num="05" title={<span id="content-title">CONTENT</span>} line={content.line} chip="SIMPLE = SAMAJH" />
+        <SectionHead num="05" title={<span id="content-title">{heads.content.title}</span>} line={content.line} chip={heads.content.chip} />
       </div>
 
       <div ref={pinRef} className="md:h-[calc(100svh-56px)] md:flex md:items-center">
@@ -52,7 +54,11 @@ export default function Content() {
                 className="snap-start shrink-0 w-[78vw] sm:w-[52vw] md:w-[min(30vw,420px)] border border-ink flex flex-col"
               >
                 <div className="poster-frame aspect-[4/5] border-b border-ink">
-                  <ContentPoster id={c.id} />
+                  {c.clip ? (
+                    <ClipFrame {...c.clip} {...ui.clip} />
+                  ) : (
+                    <ContentPoster id={c.id} />
+                  )}
                 </div>
                 <div className="p-4 md:p-6 flex flex-col gap-3 flex-1">
                   <span className="t-meta">0{i + 1}</span>

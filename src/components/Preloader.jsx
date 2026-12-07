@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { animate, motion } from "framer-motion";
-import { useUI } from "../context/contexts";
+import { useContent, useUI } from "../context/contexts";
 import { EASE_MAIN } from "../lib/motion";
 import { startScroll, stopScroll } from "../lib/smooth";
-import { ui } from "../data/content";
 
 const COUNT_MS = 850;
 const pad = (n) => String(n).padStart(3, "0");
@@ -14,6 +13,7 @@ const pad = (n) => String(n).padStart(3, "0");
  */
 export default function Preloader() {
   const { introDone, setIntroDone, markIntroSeen } = useUI();
+  const { ui } = useContent();
   const [gone, setGone] = useState(introDone);
   const [n, setN] = useState(0);
   const rootRef = useRef(null);

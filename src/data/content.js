@@ -31,6 +31,25 @@ export const ui = {
     line: "this one didn't ship.",
     button: "back to index",
   },
+  nav: { menu: "menu", close: "close", cv: "cv →", light: "light", dark: "dark", ep: "ep", case: "case", cvCrumb: "ep cv · resume" },
+  lang: { label: "language", en: "EN", hi: "हिं" },
+  clip: { soundOn: "sound on", soundOff: "sound off", play: "play" },
+  photoAlt: "Premchand, smiling, in sunglasses",
+  orbit: "builds · designs · explains · in hinglish · ",
+  gears: ["bpo", "builder"],
+  dial: ["listen", "learn", "build", "ship"],
+  stamp: "open to work · reply fast · ",
+  email: "email ↗",
+  wallLabel: "projects, hung on a rail",
+};
+
+/** Section heads: title and the "X = Y" chip that stamps in under it. */
+export const heads = {
+  about: { title: "ABOUT", chip: "KAM = ZYADA" },
+  works: { title: "WORKS", chip: "TESTED = TRUSTED" },
+  experience: { title: "EXPERIENCE", chip: "LISTEN = BUILD" },
+  content: { title: "CONTENT", chip: "SIMPLE = SAMAJH" },
+  contact: { title: "CONTACT", chip: null },
 };
 
 export const hero = {
@@ -284,12 +303,13 @@ export const content = {
       id: "basics",
       title: "BASICS BY PREMCHAND.AI",
       line: "the basics of psychology, ancient wisdom, tech and life. short reels.",
+      clip: { src: "/media/architecture-explainer.mp4", poster: "/media/architecture-explainer.jpg", shape: "phone", title: "five principles of architecture design, first 10 seconds" },
       link: null,
       hasLink: true,
     },
     { id: "ashtavakra", title: "ASHTAVAKRA MAHAGEETA", line: "an ancient text, read through a psychology lens." },
-    { id: "ux", title: "UX/UI OBSERVATIONS", line: "what apps get right. and very wrong." },
-    { id: "atlas", title: "THE SYSTEM DESIGN ATLAS", line: "dhaba se data center. system design, told as a story." },
+    { id: "ux", title: "UX/UI OBSERVATIONS", line: "what apps get right. and very wrong.", clip: { src: "/media/art-of-design.mp4", poster: "/media/art-of-design.jpg", shape: "screen", title: "vasundhara, the art of design, first 10 seconds" } },
+    { id: "atlas", title: "THE SYSTEM DESIGN ATLAS", line: "dhaba se data center. system design, told as a story.", clip: { src: "/media/system-design-atlas.mp4", poster: "/media/system-design-atlas.jpg", shape: "phone", title: "the system design atlas trailer, first 10 seconds" } },
     { id: "pangat", title: "PANGAT BY RAKHEE", line: "brand + menu concept for a pure veg restaurant." },
   ],
 };

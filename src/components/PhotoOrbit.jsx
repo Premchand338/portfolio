@@ -5,8 +5,12 @@ import { EASE_MAIN } from "../lib/motion";
  * The hero portrait: a round photo inside an ink ring, a text ring that turns forever,
  * and a yellow and a violet dot orbiting the other way. Motion stops for reduced motion (CSS).
  */
-export default function PhotoOrbit({ ready = true, src = "/me.webp", alt = "Premchand, smiling, in sunglasses" }) {
-  const ring = "builds · designs · explains · in hinglish · ";
+export default function PhotoOrbit({
+  ready = true,
+  src = "/me.webp",
+  alt = "Premchand, smiling, in sunglasses",
+  ring = "builds · designs · explains · in hinglish · ",
+}) {
   return (
     <motion.div
       className="relative mx-auto aspect-square w-full max-w-[340px]"

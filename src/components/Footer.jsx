@@ -1,10 +1,10 @@
-import { useUI } from "../context/contexts";
+import { useContent, useUI } from "../context/contexts";
 import { scrollToY } from "../lib/smooth";
-import { footer, ui } from "../data/content";
 import { RollLink } from "./ui";
 
 export default function Footer() {
   const { toggleGrid } = useUI();
+  const { footer, ui } = useContent();
   return (
     <footer className="border-t border-ink">
       <div className="wrap grid12 gap-y-4 py-8 t-meta">

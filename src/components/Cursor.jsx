@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { isDesktopPointer, prefersReducedMotion } from "../lib/motion";
-import { ui } from "../data/content";
+import { useContent } from "../context/contexts";
 
 /**
  * Small ink square that follows the pointer. Over [data-cursor="view"] it grows into a
  * red circle reading VIEW. Uses difference blending, so it inverts over red. Desktop only.
  */
 export default function Cursor() {
+  const { ui } = useContent();
   const ref = useRef(null);
   const [enabled] = useState(isDesktopPointer);
   const [mode, setMode] = useState("dot");

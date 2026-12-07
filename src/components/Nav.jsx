@@ -1,22 +1,22 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "react-router";
 import { AnimatePresence, motion } from "framer-motion";
-import { useTransitionNav, useUI } from "../context/contexts";
+import { useContent, useLang, useTransitionNav, useUI } from "../context/contexts";
 import { DUR, EASE_MAIN } from "../lib/motion";
 import { scrollToY } from "../lib/smooth";
-import { projects, sections, site } from "../data/content";
+import { sections as SECTION_IDS } from "../data/content";
 import { RollLink } from "./ui";
 
-/** Tracks which numbered section is under the middle of the viewport. */
+/** Tracks which numbered section is under the middle of the viewport (by id). */
 function useActiveSection(enabled) {
-  const [active, setActive] = useState(sections[0]);
+  const [active, setActive] = useState(SECTION_IDS[0].id);
   useEffect(() => {
     if (!enabled) return;
-    const els = sections.map((s) => document.getElementById(s.id)).filter(Boolean);
+    const els = SECTION_IDS.map((s) => document.getElementById(s.id)).filter(Boolean);
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) setActive(sections.find((s) => s.id === e.target.id));
+          if (e.isIntersecting) setActive(e.target.id);
         });
       },
       { rootMargin: "-50% 0px -50% 0px" }
@@ -27,19 +27,35 @@ function useActiveSection(enabled) {
   return active;
 }
 
+const on = "underline decoration-red decoration-2 underline-offset-4";
+
 export function ThemeToggle({ className = "" }) {
   const { theme, toggleTheme } = useUI();
+  const { ui } = useContent();
   const next = theme === "dark" ? "light" : "dark";
+  return (
+    <button type="button" onClick={toggleTheme} className={`t-meta inline-flex gap-1 ${className}`} aria-label={`switch to ${next} theme`}>
+      <span className={theme === "light" ? on : ""}>{ui.nav.light}</span>
+      <span aria-hidden="true">/</span>
+      <span className={theme === "dark" ? on : ""}>{ui.nav.dark}</span>
+    </button>
+  );
+}
+
+/** EN / हिं — switches the whole site (except the CV page) between English and Hindi. */
+export function LangToggle({ className = "" }) {
+  const { lang, toggleLang } = useLang();
+  const { ui } = useContent();
   return (
     <button
       type="button"
-      onClick={toggleTheme}
+      onClick={toggleLang}
       className={`t-meta inline-flex gap-1 ${className}`}
-      aria-label={`switch to ${next} theme`}
+      aria-label={lang === "hi" ? "Switch to English" : "हिंदी में देखें"}
     >
-      <span className={theme === "light" ? "underline decoration-red decoration-2 underline-offset-4" : ""}>light</span>
+      <span className={lang === "en" ? on : ""} lang="en">{ui.lang.en}</span>
       <span aria-hidden="true">/</span>
-      <span className={theme === "dark" ? "underline decoration-red decoration-2 underline-offset-4" : ""}>dark</span>
+      <span className={lang === "hi" ? on : ""} lang="hi">{ui.lang.hi}</span>
     </button>
   );
 }
@@ -48,16 +64,18 @@ export default function Nav() {
   const { pathname } = useLocation();
   const { setMenuOpen, menuOpen } = useUI();
   const { wipeTo } = useTransitionNav();
+  const { projects, sections, ui } = useContent();
   const isHome = pathname === "/";
-  const active = useActiveSection(isHome);
+  const activeId = useActiveSection(isHome);
+  const active = sections.find((s) => s.id === activeId) ?? sections[0];
 
   // episode breadcrumb, as in the show: "वसुंधरा · ep · the art of design"
-  let label = `ep ${active.num} · ${active.title.toLowerCase()}`;
+  let label = `${ui.nav.ep} ${active.num} · ${active.title.toLowerCase()}`;
   if (pathname.startsWith("/work/")) {
     const p = projects.find((x) => `/work/${x.slug}` === pathname);
-    label = p ? `case ${p.num.replace("P.", "")} · ${p.title.toLowerCase()}` : "404";
+    label = p ? `${ui.nav.case} ${p.num.replace("P.", "")} · ${p.title.toLowerCase()}` : "404";
   } else if (pathname === "/cv") {
-    label = "ep cv · resume";
+    label = ui.nav.cvCrumb;
   } else if (!isHome) {
     label = "404";
   }
@@ -70,7 +88,7 @@ export default function Nav() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 h-[var(--nav-h)] bg-paper border-b border-ink">
-      <div className="wrap h-full grid grid-cols-[1fr_auto] md:grid-cols-[1fr_auto_1fr] items-center gap-4">
+      <div className="wrap h-full grid grid-cols-[auto_1fr] md:grid-cols-[1fr_auto_1fr] items-center gap-4">
         <a href="/" onClick={onLogo} className="t-meta justify-self-start">
           <span className="roll">
             <span className="roll__label">PREMCHAND</span>
@@ -78,7 +96,7 @@ export default function Nav() {
           </span>
         </a>
 
-        <div className="hidden md:block t-meta text-red overflow-hidden h-[1.4em]" aria-live="polite">
+        <div className="hidden md:block t-meta text-red overflow-hidden h-[1.6em]" aria-live="polite">
           <AnimatePresence mode="popLayout" initial={false}>
             <motion.span
               key={label}
@@ -93,7 +111,7 @@ export default function Nav() {
           </AnimatePresence>
         </div>
 
-        <nav aria-label="primary" className="justify-self-end flex items-center gap-4 sm:gap-6 t-meta">
+        <nav aria-label="primary" className="justify-self-end flex items-center gap-3 sm:gap-6 t-meta">
           <RollLink
             as="button"
             type="button"
@@ -102,18 +120,19 @@ export default function Nav() {
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(true)}
           >
-            menu
+            {ui.nav.menu}
           </RollLink>
           <RollLink
-            href={site.cvPage}
+            href="/cv"
             onClick={(e) => {
               e.preventDefault();
-              if (pathname !== site.cvPage) wipeTo(site.cvPage);
+              if (pathname !== "/cv") wipeTo("/cv");
             }}
           >
-            cv →
+            {ui.nav.cv}
           </RollLink>
-          <ThemeToggle />
+          <LangToggle />
+          <ThemeToggle className="hidden sm:inline-flex" />
         </nav>
       </div>
     </header>

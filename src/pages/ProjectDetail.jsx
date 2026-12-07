@@ -2,11 +2,9 @@ import { useEffect } from "react";
 import { useParams } from "react-router";
 import PosterFrame from "../components/PosterFrame";
 import { Reveal, RollButton, Tbc, Val } from "../components/ui";
-import { useTransitionNav } from "../context/contexts";
-import { projects, works } from "../data/content";
+import { useContent, useTransitionNav } from "../context/contexts";
 import NotFound from "./NotFound";
 
-const L = works.labels;
 /** In the live site a field with no value is left out; in local dev it shows a [confirm] tag. */
 const show = (v) => v != null || import.meta.env.DEV;
 
@@ -31,6 +29,8 @@ function Block({ label, children, delay }) {
 export default function ProjectDetail() {
   const { slug } = useParams();
   const { closeProject, wipeTo } = useTransitionNav();
+  const { projects, works } = useContent();
+  const L = works.labels;
   const i = projects.findIndex((p) => p.slug === slug);
   const p = projects[i];
 

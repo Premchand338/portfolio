@@ -1,14 +1,15 @@
 import SectionHead from "../components/SectionHead";
 import Swash from "../components/Swash";
+import { Stamp } from "../components/Turners";
 import { Reveal, Tbc } from "../components/ui";
-import { useUI } from "../context/contexts";
-import { contact, ui } from "../data/content";
+import { useContent, useUI } from "../context/contexts";
 
 const bigLink =
   "group flex items-baseline justify-between gap-4 py-4 md:py-5 border-b border-ink font-bold tracking-[-0.03em] leading-none text-[clamp(2rem,5vw,4.5rem)]";
 
 export default function Contact() {
   const { showToast } = useUI();
+  const { contact, ui, heads } = useContent();
 
   const copyEmail = async (e) => {
     e.preventDefault();
@@ -22,9 +23,10 @@ export default function Contact() {
 
   return (
     <section id="contact" className="section wrap" aria-labelledby="contact-title">
-      <SectionHead num="06" title={<span id="contact-title">CONTACT</span>} />
+      <SectionHead num="06" title={<span id="contact-title">{heads.contact.title}</span>} chip={heads.contact.chip} />
 
-      <Reveal>
+      <Reveal className="relative">
+        <Stamp text={ui.stamp} className="absolute right-0 -top-[68px] w-[64px] h-[64px] md:-top-6 md:w-[200px] md:h-[200px]" />
         <p className="t-display">
           {contact.headline}
           <span className="red-stop">.</span>
@@ -38,7 +40,7 @@ export default function Contact() {
       <ul className="mt-16 md:mt-26 border-t border-ink">
         <li>
           <a href={`mailto:${contact.email}`} onClick={copyEmail} className={bigLink}>
-            <span className="underline decoration-2 underline-offset-[0.15em] group-hover:decoration-red">email ↗</span>
+            <span className="underline decoration-2 underline-offset-[0.15em] group-hover:decoration-red">{ui.email}</span>
             <span className="t-meta text-right">{contact.email}</span>
           </a>
         </li>

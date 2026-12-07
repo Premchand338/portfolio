@@ -1,10 +1,10 @@
 import { useEffect } from "react";
 import { RollButton, Reveal } from "../components/ui";
-import { useTransitionNav } from "../context/contexts";
-import { ui } from "../data/content";
+import { useContent, useTransitionNav } from "../context/contexts";
 
 export default function NotFound() {
   const { wipeTo } = useTransitionNav();
+  const { ui } = useContent();
   const t = ui.notFound;
 
   useEffect(() => {

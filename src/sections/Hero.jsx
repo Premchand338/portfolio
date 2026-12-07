@@ -1,8 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import { animate, motion, useMotionValue, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { useTransitionNav, useUI } from "../context/contexts";
+import { useContent, useTransitionNav, useUI } from "../context/contexts";
 import { DUR, EASE_ENTER, EASE_MAIN } from "../lib/motion";
-import { hero, site } from "../data/content";
 import PhotoOrbit from "../components/PhotoOrbit";
 import Swash from "../components/Swash";
 import { RollButton } from "../components/ui";
@@ -58,6 +57,7 @@ function useSplitWipe(sectionRef, titleRef, introDone) {
 
 export default function Hero() {
   const { introDone } = useUI();
+  const { hero, site, ui } = useContent();
   const { goToSection, wipeTo } = useTransitionNav();
   const state = introDone ? "show" : "hide";
   const sectionRef = useRef(null);
@@ -127,7 +127,7 @@ export default function Hero() {
             <Swash play={introDone} delay={1.2} className="w-[min(46vw,560px)] h-[0.32em] -mt-[0.05em]" />
           </h1>
           <div className="col-start-2 col-span-3 row-start-2 md:col-start-10 md:col-span-3 md:row-start-1 md:mb-[0.5vw]">
-            <PhotoOrbit ready={introDone} />
+            <PhotoOrbit ready={introDone} ring={ui.orbit} alt={ui.photoAlt} />
           </div>
         </div>
 

@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useTransitionNav, useUI } from "../context/contexts";
+import { useContent, useTransitionNav, useUI } from "../context/contexts";
 import { DUR, EASE_MAIN, STAGGER } from "../lib/motion";
 import { startScroll, stopScroll } from "../lib/smooth";
-import { sections, ui } from "../data/content";
+import { LangToggle, ThemeToggle } from "./Nav";
 import { RollLink } from "./ui";
 
 const istFormat = new Intl.DateTimeFormat("en-GB", {
@@ -29,6 +29,7 @@ function useIST(active) {
 export default function Menu() {
   const { menuOpen, setMenuOpen } = useUI();
   const { goToSection } = useTransitionNav();
+  const { sections, ui } = useContent();
   const dialogRef = useRef(null);
   const time = useIST(menuOpen);
 
@@ -82,7 +83,7 @@ export default function Menu() {
           role="dialog"
           aria-modal="true"
           aria-label="menu"
-          className="fixed inset-0 z-[60] bg-red text-[#F2F0EB] flex flex-col"
+          className="fixed inset-0 z-[60] bg-[#7a1ff2] text-[#F2F0EB] flex flex-col"
           initial={{ y: "-100%" }}
           animate={{ y: 0 }}
           exit={{ y: "-100%" }}
@@ -92,7 +93,7 @@ export default function Menu() {
             <div className="wrap h-full flex items-center justify-between">
               <span className="t-meta">PREMCHAND</span>
               <RollLink as="button" type="button" className="t-meta" onClick={close} data-autofocus>
-                close
+                {ui.nav.close}
               </RollLink>
             </div>
           </div>
@@ -119,7 +120,11 @@ export default function Menu() {
             </ol>
           </nav>
 
-          <div className="wrap pb-6 flex justify-end shrink-0">
+          <div className="wrap pb-6 flex items-center justify-between gap-4 shrink-0">
+            <span className="flex gap-5 [&_.decoration-red]:decoration-[#FFD33D]">
+              <LangToggle />
+              <ThemeToggle />
+            </span>
             <p className="t-meta bg-[#F2F0EB] text-[#111111] px-3 py-2 tabular-nums">
               {ui.menuCorner} — {time} IST
             </p>

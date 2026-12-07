@@ -2,10 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import SectionHead from "../components/SectionHead";
 import PosterFrame from "../components/PosterFrame";
+import HangingWall from "../components/HangingWall";
 import { Tbc } from "../components/ui";
-import { useTransitionNav } from "../context/contexts";
+import { useContent, useTransitionNav } from "../context/contexts";
 import { DUR, EASE_ENTER, isDesktopPointer } from "../lib/motion";
-import { moreBuilds, projects, works } from "../data/content";
+
+/** Filter keys match each project's `tag`; the labels come from the current language. */
+const FILTER_KEYS = ["all", "client", "product", "experiment"];
 
 const CARD_W = 320;
 const CARD_H = 240;
@@ -48,6 +51,7 @@ function useFollower(active) {
 }
 
 export default function Works() {
+  const { moreBuilds, projects, works, heads, ui } = useContent();
   const [filter, setFilter] = useState("all");
   const [hovered, setHovered] = useState(null);
   const { openProject } = useTransitionNav();
@@ -65,10 +69,12 @@ export default function Works() {
 
   return (
     <section id="works" className="section wrap" aria-labelledby="works-title">
-      <SectionHead num="03" title={<span id="works-title">WORKS</span>} line={works.line} chip="TESTED = TRUSTED" />
+      <SectionHead num="03" title={<span id="works-title">{heads.works.title}</span>} line={works.line} chip={heads.works.chip} />
+
+      <HangingWall projects={projects} onOpen={onOpen} ariaLabel={ui.wallLabel} />
 
       <div className="flex flex-wrap gap-2 mb-10" role="group" aria-label="filter projects">
-        {works.filters.map((f) => {
+        {FILTER_KEYS.map((f, fi) => {
           const on = f === filter;
           return (
             <button
@@ -81,7 +87,7 @@ export default function Works() {
               }`}
             >
               {on && <span aria-hidden="true" className="block w-1.5 h-1.5 bg-red" />}
-              {f}
+              {works.filters[fi]}
             </button>
           );
         })}

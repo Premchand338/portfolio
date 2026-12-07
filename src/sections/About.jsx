@@ -1,10 +1,12 @@
 import { motion } from "framer-motion";
 import SectionHead from "../components/SectionHead";
+import { Gears } from "../components/Turners";
 import { Reveal } from "../components/ui";
+import { useContent } from "../context/contexts";
 import { DUR, EASE_ENTER, EASE_MAIN } from "../lib/motion";
-import { about } from "../data/content";
 
 function Timeline() {
+  const { about } = useContent();
   const n = about.timeline.length;
   return (
     <motion.ol
@@ -48,9 +50,10 @@ function Timeline() {
 }
 
 export default function About() {
+  const { about, heads, ui } = useContent();
   return (
     <section id="about" className="section wrap" aria-labelledby="about-title">
-      <SectionHead num="02" title={<span id="about-title">ABOUT</span>} chip="KAM = ZYADA" />
+      <SectionHead num="02" title={<span id="about-title">{heads.about.title}</span>} chip={heads.about.chip} />
 
       <div className="grid12 gap-y-16">
         <div className="col-span-4 md:col-span-7">
@@ -81,6 +84,7 @@ export default function About() {
               </div>
             ))}
           </dl>
+          <Gears a={ui.gears[0]} b={ui.gears[1]} className="mt-12 max-w-[340px]" />
         </Reveal>
       </div>
 

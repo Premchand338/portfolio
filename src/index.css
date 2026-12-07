@@ -503,12 +503,81 @@ button {
   --band-shape: #ffd33d;
 }
 
+/* ---------- hanging project posters ---------- */
+.hang,
+.hang__sway {
+  transform-origin: 50% 0;
+}
+
+@keyframes sway-cw { 0%, 100% { transform: rotate(-1.6deg); } 50% { transform: rotate(1.6deg); } }
+@keyframes sway-ccw { 0%, 100% { transform: rotate(1.6deg); } 50% { transform: rotate(-1.6deg); } }
+.hang__sway--cw { animation: sway-cw 4.5s ease-in-out infinite; }
+.hang__sway--ccw { animation: sway-ccw 4.5s ease-in-out infinite; }
+
+.hang__card {
+  transition: transform 450ms var(--ease-enter), box-shadow 450ms var(--ease-enter);
+}
+
+@media (hover: hover) {
+  .hang:hover .hang__sway { animation-play-state: paused; }
+  .hang__card:hover,
+  .hang__card:focus-visible {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 34px 50px -20px rgb(0 0 0 / 0.55);
+  }
+}
+
 /* ---------- hero portrait: continuous circular motion ---------- */
 @keyframes orbit-spin { to { transform: rotate(360deg); } }
 @keyframes orbit-bob { 50% { transform: translateY(-6px) rotate(-1.5deg); } }
 .orbit-spin { animation: orbit-spin 24s linear infinite; }
 .orbit-spin-rev { animation: orbit-spin 9s linear infinite reverse; }
 .orbit-bob { animation: orbit-bob 5s ease-in-out infinite; }
+.orbit-spin-ccw { animation: orbit-spin 30s linear infinite reverse; }
+
+/* ---------- Hindi (हिं): bold Poppins for Devanagari ----------
+   Latin words keep their fonts (Anton, Inter Tight…); Devanagari falls back to Poppins.
+   font-synthesis stops the browser faking bold Anton when headings ask for weight 800. */
+[data-lang="hi"] {
+  --font-display: "Anton", "Poppins", Impact, sans-serif;
+  --font-serif: "DM Serif Display", "Poppins", Georgia, serif;
+  --font-hand: "Poppins", sans-serif;
+  --font-mono: "JetBrains Mono", "Poppins", ui-monospace, monospace;
+  font-synthesis: none;
+}
+
+[data-lang="hi"] body {
+  font-family: "Inter Tight", "Poppins", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+}
+
+[data-lang="hi"] :is(.t-display, .t-statement, .t-title, .t-h2) {
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+[data-lang="hi"] .t-display--hero {
+  font-size: min(clamp(2.4rem, 5.2vw, 5.8rem), 10.5vw);
+}
+
+[data-lang="hi"] :is(.t-h3, .t-hand, .chip) {
+  font-weight: 800;
+}
+
+[data-lang="hi"] .mask {
+  padding-top: 0.14em;
+  padding-bottom: 0.14em;
+}
+
+/* the CV page is not translated: keep its English typography as is */
+[data-lang="hi"] .keep-en {
+  font-weight: 400;
+}
+
+[data-lang="hi"] .keep-en :is(.t-display, .t-statement, .t-title, .t-h2) {
+  font-weight: 400;
+  line-height: 0.9;
+}
 
 /* ---------- reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -520,8 +589,11 @@ button {
   }
 
   .marquee__track,
+  .hang__sway--cw,
+  .hang__sway--ccw,
   .orbit-spin,
   .orbit-spin-rev,
+  .orbit-spin-ccw,
   .orbit-bob {
     animation: none;
   }

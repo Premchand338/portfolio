@@ -58,7 +58,8 @@ export default function CV() {
   }, []);
 
   return (
-    <article className="pt-[var(--nav-h)]">
+    // the resume stays in English, in its normal weights, even when the site is in Hindi
+    <article lang="en" className="keep-en pt-[var(--nav-h)]">
       <div className="wrap pt-12 md:pt-20 pb-10">
         <Reveal as="p" className="t-meta text-red mb-6">
           ep cv · the resume, in full
