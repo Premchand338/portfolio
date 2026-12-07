@@ -108,12 +108,14 @@ export default function CV() {
         <Reveal as="p" delay={0.1} className="t-serif mt-14 md:mt-20 text-[1.5rem] md:text-[2.25rem] leading-[1.2] max-w-[40ch] border-t-2 border-ink pt-8">
           {cv.summary}
         </Reveal>
-        <Reveal as="p" delay={0.15} className="t-body mt-5">
-          {cv.sub}
-        </Reveal>
+        {cv.sub && (
+          <Reveal as="p" delay={0.15} className="t-body mt-5">
+            {cv.sub}
+          </Reveal>
+        )}
 
         <div className="mt-12">
-          <Block num="01" label="core competencies">
+          <Block num="01" label="core strengths">
             <ul className="flex flex-wrap gap-2">
               {cv.competencies.map((c) => (
                 <li key={c} className="t-meta border border-ink rounded-full px-3 py-1.5">
@@ -136,7 +138,7 @@ export default function CV() {
             ))}
           </Block>
 
-          <Block num="03" label="ai product projects">
+          <Block num="03" label="projects">
             <div className="space-y-10">
               {cv.projects.map((p) => (
                 <div key={p.name}>
@@ -172,12 +174,17 @@ export default function CV() {
             <p className="t-body mt-1">{cv.education.where}</p>
           </Block>
 
-          <Block num="06" label="strengths">
-            <p className="t-body">{cv.strengths}</p>
-          </Block>
-
-          <Block num="07" label="languages">
-            <p className="t-body">{cv.languages}</p>
+          <Block num="06" label="personal">
+            <div className="grid md:grid-cols-2 gap-6">
+              <div>
+                <h3 className="t-body font-bold">Strengths</h3>
+                <p className="t-body">{cv.strengths}</p>
+              </div>
+              <div>
+                <h3 className="t-body font-bold">Languages</h3>
+                <p className="t-body">{cv.languages}</p>
+              </div>
+            </div>
           </Block>
         </div>
       </div>

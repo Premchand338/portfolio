@@ -317,13 +317,15 @@ export const footer = {
 // no phone number; ReMove without the SMS/email reminders line (not built) and with the AI triage;
 // Black Rock OS added; portfolio stack corrected. Update the PDF to match.
 export const cv = {
-  // The printed PDF, published as is at the user's request (5 Dec 2026). Its pages are
-  // rendered to images so the full view works on every phone; re-render them when the PDF changes.
+  // Web CV at /cv, matching Premchand_Shahu_Resume_2page (7 Dec 2026, without the stats strip).
+  // The PDF's pages are rendered to images so the full view works on every phone;
+  // re-render them whenever the PDF changes. Editable source of the PDF:
+  // Downloads/Premchand_Shahu_Resume_2page_source.html
   pdf: "/Premchand-Shahu-Resume.pdf",
   pages: ["/cv/page-1.webp", "/cv/page-2.webp"],
   first: "Premchand",
   last: "Shahu",
-  headline: "ai product builder / content creator / digital marketing",
+  headline: "ai engineer / full-stack developer / designer & creator",
   place: "Mumbai, India",
   email: "iamprem338@gmail.com",
   links: [
@@ -331,86 +333,89 @@ export const cv = {
     { label: "github", href: "https://github.com/Premchand338" },
   ],
   summary:
-    "AI-first product builder who takes digital products from idea to launch using generative AI, prompt engineering and modern web technologies, and creates the content that brings them to an audience.",
-  sub: "Combines frontend development, UI/UX and graphic design with content creation, research and sales experience to build user-focused AI products, clear visual stories and audience-ready content.",
+    "Self-taught developer who builds full-stack web applications and LLM features people can trust, and designs the interface and the content that bring them to users.",
+  sub: null,
   competencies: [
-    "AI Product Development", "Prompt Engineering", "Generative AI Tools", "LLM / AI API Integration",
-    "Product Management", "UI/UX Design", "Content Creation", "Content Strategy", "Social Media Marketing",
-    "Digital Marketing", "Graphic Design", "Copywriting", "Market Research & Analysis", "Sales", "Rapid Prototyping",
+    "LLM App Development", "Tool Calling", "AI Guardrails", "LLM Evaluation",
+    "Full-Stack Development", "UI/UX Design", "AI Content Creation", "Product Research",
   ],
   experience: [
     {
-      role: "Frontend Developer Intern",
-      org: "Arkatechs IT Solutions",
-      when: "Apr 2025 – Jan 2026",
+      role: "Independent AI Product Developer & Designer",
+      org: "Self-employed · Mumbai",
+      when: "Aug 2025 – Present",
       points: [
-        "Built responsive, user-friendly web interfaces with Angular and Bootstrap, translating product requirements into clean, consistent UI.",
-        "Integrated REST APIs to retrieve and display application data across product features.",
-        "Created reusable, component-based UI elements that improved consistency and reduced development time.",
-        "Collaborated within agile development workflows covering debugging, testing and application integration.",
+        "Build and ship full-stack products end to end: product research, UI/UX design, development, testing and deployment.",
+        "Built an inventory and production tracker for a manufacturing client; gathered needs directly from the owner and refined it over 14 versions.",
+        "Use AI coding tools (Claude Code, Codex) with code review and automated tests to deliver faster without losing quality.",
+        "Produce AI-assisted explainer videos and visuals that present products and design topics clearly.",
       ],
     },
   ],
   projects: [
     {
       name: "Black Rock OS",
-      kind: "Tiles Business Operating System",
-      stack: "Next.js · TypeScript · PostgreSQL · Drizzle · Claude API · Playwright",
+      kind: "AI-Powered Business Operating System",
+      stack: "Next.js · TypeScript · PostgreSQL · Claude API · Drizzle ORM · Zod · Three.js · Vitest · Playwright",
       links: [{ label: "case study", href: "/work/black-rock-os" }],
       points: [
-        "Built a multi-role operations system (owner, accountant, sales, warehouse, dealers) with PostgreSQL row-level security, so each dealer only ever sees their own data.",
-        "Added Ask Black Rock: staff ask in English, Hindi or Hinglish and Claude answers through 11 typed, read-only tools, graded by a 19-question eval.",
-        "Showroom with a 3D room visualizer, batch-wise stock and GST invoicing, covered by unit, integration and Playwright end-to-end tests.",
+        "Built an AI assistant that answers staff questions in English, Hindi and Hinglish by calling 11 typed, read-only data tools, so every number in an answer comes from the database.",
+        "Made it safe by design: each role sees only its permitted tools, and every tool call runs under row-level security in a read-only transaction.",
+        "Wrote a 19-question live evaluation set plus unit, integration and end-to-end tests to check answers against real figures.",
+        "Streamed answers to the screen and cached the prompt to cut response time and cost; each answer shows the lookups behind it.",
+        "Designed the full concept for a tile wholesaler: showroom, 3D tile visualizer, dealer ordering, batch stock and invoicing.",
       ],
     },
     {
       name: "ReMove",
       kind: "Physiotherapy Booking Platform",
-      stack: "React.js · TypeScript · Tailwind CSS · Node.js · Express · PostgreSQL · Claude API",
+      stack: "React · TypeScript · Node.js · Express · PostgreSQL · JWT · Zod",
       links: [
         { label: "case study", href: "/work/re-move" },
         { label: "github", href: "https://github.com/Premchand338/Re-Move---Healthcare-Appointment-Booking" },
       ],
       points: [
-        "Designed and shipped an end-to-end healthcare booking product with role-based access control for patients, physiotherapists and admins.",
-        "Built slot booking in India time that prevents double-booking across multiple physiotherapists, saved in one database transaction.",
-        "Added AI symptom triage: patients describe their pain in Hinglish, Claude fills the intake form, and fixed red-flag rules pause booking for emergencies (24-case eval).",
-        "Digital intake and assessment forms, a clinic admin panel and 52 automated tests.",
+        "Built booking for patients, physiotherapists and admins, with slot checks that prevent double-booking.",
+        "Audited the app and fixed access-control flaws, such as anyone being able to sign up as admin.",
+        "Secured the API with login, input validation and rate limiting, covered by 24 backend tests.",
       ],
     },
     {
-      name: "Expense Tracker",
-      kind: "Personal Finance App",
-      stack: "React · TypeScript · Tailwind CSS · Recharts",
-      links: [],
+      name: "ArthAI",
+      kind: "Personal Finance Tracker",
+      stack: "React · TypeScript · Tailwind CSS · Zod · Recharts",
+      links: [{ label: "case study", href: "/work/arthai" }],
       points: [
-        "Built a responsive finance product with offline-first expense tracking, budgeting and interactive data dashboards.",
-        "Used AI-assisted development workflows to generate modular UI components, integrate data visualizations and optimize application logic.",
+        "Built a bilingual (English/Hindi) finance app with transactions, budgets, savings goals, dark mode and interactive charts.",
       ],
+    },
+    {
+      name: "AI Explainer Video",
+      kind: "Five Principles of Architecture Design",
+      stack: "AI Image Generation · ElevenLabs · Video Editing",
+      links: [],
+      points: ["Wrote, designed and produced a narrated explainer with 20+ AI-generated scenes and an AI voiceover."],
     },
     {
       name: "Portfolio Website",
       kind: "Personal Brand",
-      stack: "React · Vite · Tailwind CSS · GSAP · Framer Motion",
+      stack: "React · Vite · GSAP · Framer Motion · Vercel",
       links: [{ label: "you are here", href: "/" }],
-      points: [
-        "Designed and developed a personal brand website from scratch with AI-assisted workflows, focused on visual storytelling, clean UX and content presentation.",
-        "Developed reusable components and core functionality for a fast, mobile-responsive experience.",
-      ],
+      points: ["Designed and built a poster-style portfolio with project case studies, smooth animation and a mobile-friendly layout."],
     },
   ],
   skills: [
-    ["AI & Product", "Prompt Engineering, Generative AI, AI API Integration, ChatGPT, Claude, Claude Code, Codex, AI-Assisted Development, Product Management, Rapid Prototyping"],
-    ["Content & Marketing", "Content Creation, Copywriting, Social Media Content, Graphic Design, Visual Storytelling, Personal Branding, Market Research, Sales"],
-    ["Design", "UI/UX Design, Canva, Responsive Design, Wireframing"],
-    ["Development", "JavaScript (ES6+), TypeScript, Python, React.js, Angular, Node.js, Express, REST APIs, PostgreSQL, MongoDB, Tailwind CSS, Bootstrap"],
-    ["Tools", "GitHub, VS Code, Vercel, Notion, Canva"],
+    ["AI & LLM", "Claude API, Tool Calling, Prompt Engineering, Prompt Caching, Streaming Responses, LLM Evaluation, AI Guardrails, Claude Code, Codex"],
+    ["Development", "TypeScript, JavaScript, Python, React, Next.js, Node.js, Express, REST APIs, Tailwind CSS"],
+    ["Data & Testing", "PostgreSQL, Row-Level Security, Drizzle ORM, Zod, Vitest, Playwright"],
+    ["Design & Content", "UI/UX Design, Wireframing, Canva, AI Image Generation, AI Voiceover (ElevenLabs), Copywriting, Visual Storytelling"],
+    ["Tools", "Git, GitHub, Vercel, Railway, VS Code, Notion"],
   ],
   education: {
     degree: "Bachelor of Computer Applications (BCA)",
     where: "Sahyog College of IT and Management, University of Mumbai · CGPA 8.6/10",
-    when: "Mar 2023",
+    when: "2023",
   },
-  strengths: "Attention to Detail · Research & Analysis · Project Management · Creative Problem Solving",
+  strengths: "Attention to Detail · Product Research · Creative Thinking · Critical Thinking · Problem Solving",
   languages: "English · Hindi · Marathi",
 };
